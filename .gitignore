@@ -1,0 +1,7 @@
+# Fuentes que tools/build-dict.mjs descarga solo la primera vez
+src/0_palabras_todas.txt
+src/freeling/
+src/wordnet/
+
+node_modules/
+.DS_Store
