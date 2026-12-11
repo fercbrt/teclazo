@@ -3,7 +3,8 @@
 //
 // Los anuncios salen de ads.config.json. Con el editor ("client": "ca-pub-…") y los dos bloques
 // ("slots") rellenos, se meten en index.html el script de AdSense, los dos laterales y js/ads.js.
-// Si falta algo, la página se publica sin anuncios. El index.html del repo nunca lleva anuncios,
+// Si faltan los bloques, la página se publica sin anuncios, pero con el editor ya va la etiqueta
+// google-adsense-account que asocia el sitio a la cuenta. El index.html del repo nunca lleva anuncios,
 // así que al jugar en local no se piden.
 
 import fs from 'node:fs';
@@ -32,14 +33,17 @@ const aside = (side, label) => `<aside class="ad" aria-label="${label}">
     <ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="${client}" data-ad-slot="${slots[side]}"></ins>
   </aside>`;
 
+const accountMeta = `<meta name="google-adsense-account" content="${client}">`;
 const markers = ads
   ? {
-      head: `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}" crossorigin="anonymous"></script>`,
+      head: `${accountMeta}\n  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}" crossorigin="anonymous"></script>`,
       left: aside('left', 'Publicidad'),
       right: aside('right', 'Publicidad'),
       script: '<script src="js/ads.js"></script>',
     }
-  : {};
+  : client
+    ? { head: accountMeta }
+    : {};
 
 const indexFile = path.join(DIST, 'index.html');
 let html = fs.readFileSync(indexFile, 'utf8');

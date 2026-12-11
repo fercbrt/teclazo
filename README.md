@@ -120,7 +120,7 @@ The site shows Google AdSense ads in two 160×600 columns beside the game, only 
 }
 ```
 
-If any value is empty, the site is built without ads. The `index.html` in the repository never contains ads, so local play never requests them. Consent in the EEA, UK and Switzerland is handled by Google's own consent message, configured in AdSense under *Privacy & messaging*.
+If a slot is empty, the site is built without ads (with only `client` set, it still carries the `google-adsense-account` meta tag). The publisher ID is not a secret: it is public in every page that shows AdSense ads and in `ads.txt`. The `index.html` in the repository never contains ads, so local play never requests them. Consent in the EEA, UK and Switzerland is handled by Google's own consent message, configured in AdSense under *Privacy & messaging*.
 
 ## Credits
 
