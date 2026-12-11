@@ -6,12 +6,57 @@ body {
   background: #05070f;
 }
 
+/* El canvas ocupa todo el sitio que dejan libre los anuncios laterales (si los hay) */
+body {
+  display: flex;
+  align-items: center;
+}
+
 canvas {
   display: block;
-  width: 100vw;
+  flex: 1 1 0;
+  min-width: 0;
   height: 100vh;
+  height: 100dvh;
 }
 
 canvas.playing {
   cursor: none;
+}
+
+/* Anuncios laterales: sólo con build con AdSense (clase "ads" en el body) y en pantallas
+   grandes. Si cambias el media query, cámbialo también en js/ads.js. */
+.ad {
+  display: none;
+  flex: 0 0 160px;
+  height: 600px;
+  margin: 0 16px;
+}
+
+@media (min-width: 1280px) and (min-height: 680px) {
+  body.ads .ad {
+    display: block;
+  }
+}
+
+/* Enlace a la política de privacidad: discreto y oculto mientras se juega */
+.legal {
+  position: fixed;
+  right: 14px;
+  bottom: 10px;
+  font: 12px 'Share Tech Mono', monospace;
+  letter-spacing: 1px;
+  color: rgba(210, 220, 255, 0.35);
+  text-decoration: none;
+}
+
+.legal:hover,
+.legal:focus-visible {
+  color: rgba(210, 220, 255, 0.8);
+}
+
+canvas.playing ~ .legal,
+html[lang='es'] .legal [lang='en'],
+html[lang='en'] .legal [lang='es'] {
+  display: none;
 }

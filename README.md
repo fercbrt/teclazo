@@ -1,5 +1,10 @@
 # Teclazo
 
+[![CI](https://github.com/fercbrt/teclazo/actions/workflows/ci.yml/badge.svg)](https://github.com/fercbrt/teclazo/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**▶ Play it at [teclazo.fercbrt.es](https://teclazo.fercbrt.es)**
+
 **A bilingual (Spanish / English) arcade typing game for the browser.** Enemy ships fall toward your ship, each carrying a word. Type the word to shoot it down before it reaches you.
 
 Teclazo is inspired by ZType. It is written in plain JavaScript on a single `<canvas>`, with no frameworks, no build step and no dependencies. Every sound and the music are generated live with the Web Audio API, so the game ships no audio files.
@@ -22,7 +27,9 @@ Teclazo is inspired by ZType. It is written in plain JavaScript on a single `<ca
 
 ## Play
 
-The game is a static page. Serve the folder with any web server and open it:
+Play online at **[teclazo.fercbrt.es](https://teclazo.fercbrt.es)**. You need a physical keyboard.
+
+To run it locally, serve the folder with any web server. No build step is needed:
 
 ```sh
 git clone https://github.com/fercbrt/teclazo.git
@@ -48,7 +55,11 @@ Opening `index.html` directly from the file system also works in most browsers.
 
 ```
 index.html          Entry point: a single canvas and the scripts
-css/style.css       Page styling
+privacy.html        Privacy and cookie policy (Spanish and English)
+favicon.svg         Site icon
+ads.config.json     AdSense publisher and ad unit IDs (empty: no ads)
+wrangler.jsonc      Cloudflare Workers config (static assets, custom domain)
+css/style.css       Page layout: canvas plus optional side ads
 js/
   util.js           Math helpers, text normalization, localStorage wrapper
   keyboard.js       QWERTY layout and finger/hand map used by the one-handed modes
@@ -59,7 +70,10 @@ js/
   fx.js             Particles, starfield and other visual effects
   entities.js       Player, bullets and enemy classes
   game.js           Game loop, states, waves, input, HUD and UI text (ES/EN)
+  ads.js            Loads the side ads (only included in builds with ads)
 tools/
+  build-site.mjs    Builds dist/, the published site, adding the ads if configured
+  check.mjs         Syntax check of every script and sanity check of the dictionaries
   build-dict.mjs    Regenerates the dictionaries
   dict-common.mjs   Shared helpers for the dictionary builders
   dict-es.mjs       Spanish rules and sources
@@ -82,6 +96,31 @@ On the first run, the source files are downloaded into `src/`, which is git-igno
 - **English:** [Open English WordNet 2025](https://en-word.net) (CC BY 4.0). The game keeps nouns, adjectives, base-form verbs, and hand-written lists of prepositions, conjunctions and articles. It drops adverbs, proper nouns, Roman numerals and abbreviations.
 
 Words are grouped by length, and the words that can be typed with only one hand are pre-computed for the one-handed modes. If a dictionary file is missing, the game falls back to the short built-in word lists in `js/words.js`.
+
+## Deployment
+
+The site is hosted on [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/) at `teclazo.fercbrt.es`. GitHub Actions (`.github/workflows/ci.yml`) runs `npm run check` and `npm run build` on every push and pull request, and deploys `dist/` on every push to `main`. The workflow needs two repository secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+
+```sh
+npm install
+npm run check     # syntax and dictionary checks
+npm run build     # writes dist/
+npm run dev       # build and serve dist/ locally with Wrangler
+npm run deploy    # check, build and deploy by hand
+```
+
+### Ads
+
+The site shows Google AdSense ads in two 160×600 columns beside the game, only on screens at least 1280×680 px. Nothing ever covers the play area. Ads are added at build time from `ads.config.json`:
+
+```json
+{
+  "client": "ca-pub-0000000000000000",
+  "slots": { "left": "0000000000", "right": "0000000000" }
+}
+```
+
+If any value is empty, the site is built without ads. The `index.html` in the repository never contains ads, so local play never requests them. Consent in the EEA, UK and Switzerland is handled by Google's own consent message, configured in AdSense under *Privacy & messaging*.
 
 ## Credits
 

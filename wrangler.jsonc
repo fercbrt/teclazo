@@ -1,0 +1,12 @@
+// Publica dist/ (lo genera `npm run build`) como assets estáticos de Cloudflare Workers.
+// https://developers.cloudflare.com/workers/static-assets/
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "teclazo",
+	"compatibility_date": "2026-12-11",
+	"assets": {
+		"directory": "./dist"
+	},
+	"workers_dev": false,
+	"routes": [{ "pattern": "teclazo.fercbrt.es", "custom_domain": true }]
+}

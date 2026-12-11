@@ -188,8 +188,9 @@ class Game {
 
   resize() {
     view.dpr = Math.min(window.devicePixelRatio || 1, 2);
-    view.w = window.innerWidth;
-    view.h = window.innerHeight;
+    // El tamaño lo decide el CSS: todo el alto y el ancho que dejen libre los anuncios laterales
+    view.w = this.canvas.clientWidth;
+    view.h = this.canvas.clientHeight;
     this.canvas.width = Math.round(view.w * view.dpr);
     this.canvas.height = Math.round(view.h * view.dpr);
     this.player.x = view.w / 2;
