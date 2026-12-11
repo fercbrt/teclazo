@@ -106,6 +106,14 @@ class Game {
 
     addEventListener('resize', () => this.resize());
     addEventListener('keydown', e => this.onKey(e));
+
+    // Ratón: los menús apuntan sus zonas clicables en this.hits al dibujarse (ver button())
+    this.hits = [];
+    this.hover = null;
+    this.mouse = null;
+    addEventListener('mousemove', e => (this.mouse = { x: e.clientX, y: e.clientY }));
+    document.addEventListener('mouseleave', () => (this.mouse = null));
+    this.canvas.addEventListener('click', e => this.onClick(e));
     addEventListener('blur', () => {
       if (this.state === 'playing') this.setState('paused');
     });
@@ -634,19 +642,15 @@ class Game {
         if (k === 'Escape' || k === 'Enter') this.setState('playing');
         else if (lower === 's') this.toggleSfx();
         else if (lower === 'm') this.toggleMusic();
-        else if (lower === 'q') {
-          this.resetRun();
-          this.setState('title');
-        } else handled = k.length === 1;
+        else if (lower === 'q') this.quitToTitle();
+        else handled = k.length === 1;
         break;
 
       case 'gameover':
         if (this.stateTime < 0.8) break;
         if (k === 'Enter' || k === ' ') this.startGame();
-        else if (k === 'Escape') {
-          this.resetRun();
-          this.setState('title');
-        } else handled = false;
+        else if (k === 'Escape') this.quitToTitle();
+        else handled = false;
         break;
 
       default:
@@ -657,6 +661,36 @@ class Game {
     if (handled || k.length === 1) e.preventDefault();
   }
 
+  quitToTitle() {
+    this.resetRun();
+    this.setState('title');
+  }
+
+  // ------------------------------------------------------------------ ratón
+
+  hitAt(x, y) {
+    return this.hits.find(b => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) || null;
+  }
+
+  onClick(e) {
+    Sound.init();
+    const b = this.hitAt(e.clientX, e.clientY);
+    if (b) b.action();
+  }
+
+  // Apunta como clicable un texto centrado en (x, y), su línea base, de ancho w y cuerpo size.
+  // Devuelve si el ratón está encima (del fotograma anterior), para resaltarlo.
+  button(id, x, y, w, size, action) {
+    this.hits.push({ id, x: x - w / 2 - 10, y: y - size - 6, w: w + 20, h: size * 1.4 + 12, action });
+    return this.hover === id;
+  }
+
+  updateHover() {
+    const b = this.mouse && this.hitAt(this.mouse.x, this.mouse.y);
+    this.hover = b ? b.id : null;
+    this.canvas.style.cursor = b ? 'pointer' : '';
+  }
+
   // ------------------------------------------------------------------ dibujo
 
   draw() {
@@ -664,6 +698,7 @@ class Game {
     const w = view.w;
     const h = view.h;
     ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+    this.hits.length = 0;
     this.bg.draw(ctx, w, h);
 
     ctx.save();
@@ -708,6 +743,7 @@ class Game {
         this.drawGameOver(ctx);
         break;
     }
+    this.updateHover();
   }
 
   drawReticle(ctx, e) {
@@ -848,18 +884,26 @@ class Game {
       if (vw > view.cw - 100) vs = Math.floor((vs * (view.cw - 100)) / vw);
       const half = measureText(ctx, value, vs, 700, 3) / 2;
       const vy = y + 28 * k;
-      drawText(ctx, value, cx, vy, { size: vs, spacing: 3, align: 'center', color: sel ? '#fff' : 'rgba(230,235,255,0.55)' });
-      const arrow = { size: vs, align: 'center', color: sel ? ORANGE : 'rgba(190,200,255,0.25)' };
-      drawText(ctx, '◂', cx - half - 24, vy, arrow);
-      drawText(ctx, '▸', cx + half + 24, vy, arrow);
+      const pick = dir => () => {
+        this.menuRow = i;
+        this.changeOption(dir);
+      };
+      const hotValue = this.button(`value${i}`, cx, vy, half * 2, vs, pick(1));
+      const hotPrev = this.button(`prev${i}`, cx - half - 24, vy, vs * 1.2, vs, pick(-1));
+      const hotNext = this.button(`next${i}`, cx + half + 24, vy, vs * 1.2, vs, pick(1));
+      drawText(ctx, value, cx, vy, { size: vs, spacing: 3, align: 'center', color: sel || hotValue ? '#fff' : 'rgba(230,235,255,0.55)' });
+      const arrow = hot => ({ size: vs, align: 'center', color: hot ? '#ffd27a' : sel ? ORANGE : 'rgba(190,200,255,0.25)' });
+      drawText(ctx, '◂', cx - half - 24, vy, arrow(hotPrev));
+      drawText(ctx, '▸', cx + half + 24, vy, arrow(hotNext));
       y += 60 * k;
     });
 
     y = this.drawKeyboard(ctx, cx, y + 4 * k, k) + 44 * k;
 
     const blink = 0.5 + 0.5 * Math.sin(this.time * 4);
+    const hotStart = this.button('start', cx, y, measureText(ctx, T.pressStart, fs(18), 700, 3), fs(18), () => this.startGame());
     drawText(ctx, T.pressStart, cx, y, {
-      size: fs(18), spacing: 3, align: 'center', color: ORANGE, alpha: 0.45 + 0.55 * blink,
+      size: fs(18), spacing: 3, align: 'center', color: ORANGE, alpha: hotStart ? 1 : 0.45 + 0.55 * blink,
       glow: 16, glowColor: 'rgba(255,150,50,0.7)',
     });
     y += 32 * k;
@@ -876,6 +920,27 @@ class Game {
         size: fs(15), weight: 400, family: FONT_WORD, align: 'center',
         color: i === help.length - 1 ? 'rgba(210,220,255,0.45)' : 'rgba(210,220,255,0.7)',
       });
+    });
+
+    // En la última línea ("… · S efectos: sí · M música: sí") se puede hacer clic en los dos
+    // interruptores: se miden sus trozos para saber dónde caen
+    const line = help[help.length - 1];
+    const ly = y + (help.length - 1) * 21 * k;
+    const ts = fs(15);
+    const width = str => measureText(ctx, str, ts, 400, 0, FONT_WORD);
+    const parts = line.split('·');
+    const left = cx - width(line) / 2;
+    let offset = 0;
+    parts.forEach((part, i) => {
+      const toggle = [this.toggleSfx, this.toggleMusic][i - (parts.length - 2)];
+      if (toggle) {
+        const text = part.trim();
+        const x = left + offset + width(part.slice(0, part.indexOf(text)));
+        if (this.button(`toggle${i}`, x + width(text) / 2, ly, width(text), ts, () => toggle.call(this))) {
+          drawText(ctx, text, x, ly, { size: ts, weight: 400, family: FONT_WORD, color: '#fff' });
+        }
+      }
+      offset += width(part + '·');
     });
   }
 
@@ -946,13 +1011,15 @@ class Game {
     this.drawOverlay(ctx, 0.72);
     drawText(ctx, T.paused, cx, y, { size: 44, weight: 900, spacing: 8, align: 'center', glow: 20, glowColor: 'rgba(120,180,255,0.8)' });
     const lines = [
-      T.resume,
-      `${T.sfx}: ${this.settings.sfx ? T.on : T.off}`,
-      `${T.music}: ${this.settings.music ? T.on : T.off}`,
-      T.quit,
+      [T.resume, () => this.setState('playing')],
+      [`${T.sfx}: ${this.settings.sfx ? T.on : T.off}`, () => this.toggleSfx()],
+      [`${T.music}: ${this.settings.music ? T.on : T.off}`, () => this.toggleMusic()],
+      [T.quit, () => this.quitToTitle()],
     ];
-    lines.forEach((line, i) => {
-      drawText(ctx, line, cx, y + 60 + i * 30, { size: 18, weight: 400, family: FONT_WORD, align: 'center', color: 'rgba(220,228,255,0.85)' });
+    lines.forEach(([line, action], i) => {
+      const ly = y + 60 + i * 30;
+      const hot = this.button(`pause${i}`, cx, ly, measureText(ctx, line, 18, 400, 0, FONT_WORD), 18, action);
+      drawText(ctx, line, cx, ly, { size: 18, weight: 400, family: FONT_WORD, align: 'center', color: hot ? '#fff' : 'rgba(220,228,255,0.85)' });
     });
   }
 
@@ -1000,8 +1067,11 @@ class Game {
 
     if (this.stateTime > 0.8) {
       yNext += 56;
-      drawText(ctx, T.retry, cx, yNext, { size: 18, weight: 400, family: FONT_WORD, align: 'center', color: 'rgba(230,236,255,0.9)' });
-      drawText(ctx, T.toMenu, cx, yNext + 28, { size: 18, weight: 400, family: FONT_WORD, align: 'center', color: 'rgba(230,236,255,0.55)' });
+      const width = str => measureText(ctx, str, 18, 400, 0, FONT_WORD);
+      const hotRetry = this.button('retry', cx, yNext, width(T.retry), 18, () => this.startGame());
+      const hotMenu = this.button('menu', cx, yNext + 28, width(T.toMenu), 18, () => this.quitToTitle());
+      drawText(ctx, T.retry, cx, yNext, { size: 18, weight: 400, family: FONT_WORD, align: 'center', color: hotRetry ? '#fff' : 'rgba(230,236,255,0.9)' });
+      drawText(ctx, T.toMenu, cx, yNext + 28, { size: 18, weight: 400, family: FONT_WORD, align: 'center', color: hotMenu ? '#fff' : 'rgba(230,236,255,0.55)' });
     }
   }
 }

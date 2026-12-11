@@ -27,7 +27,7 @@ Teclazo is inspired by ZType. It is written in plain JavaScript on a single `<ca
 
 ## Play
 
-Play online at **[teclazo.fercbrt.es](https://teclazo.fercbrt.es)**. You need a physical keyboard.
+Play online at **[teclazo.fercbrt.es](https://teclazo.fercbrt.es)**. You need a physical keyboard: on phones and tablets the game shows a notice asking you to play from a computer, with a *play anyway* link for tablets with a keyboard attached.
 
 To run it locally, serve the folder with any web server. No build step is needed:
 
@@ -51,6 +51,8 @@ Opening `index.html` directly from the file system also works in most browsers.
 | <kbd>S</kbd> / <kbd>M</kbd> | Toggle sound effects / music | (from the pause menu) |
 | <kbd>Esc</kbd> | — | Pause (<kbd>Q</kbd> in the pause menu quits to the title screen) |
 
+The menus also work with the mouse: click the arrows or the value to change the language and mode, *Press Enter to start* to play, and the sound and music toggles. Every option on the pause and game over screens is clickable too. During a game, only the keyboard counts.
+
 ## Project structure
 
 ```
@@ -61,6 +63,7 @@ ads.config.json     AdSense publisher and ad unit IDs (empty: no ads)
 wrangler.jsonc      Cloudflare Workers config (static assets, custom domain)
 css/style.css       Page layout: full-window canvas plus optional floating ad panels
 js/
+  gate.js           "Keyboard required" notice on phones and tablets
   util.js           Math helpers, text normalization, localStorage wrapper
   keyboard.js       QWERTY layout and finger/hand map used by the one-handed modes
   words.js          Word bank: picks words by length and avoids repeated first letters

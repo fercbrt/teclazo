@@ -84,9 +84,9 @@ function drawText(ctx, str, x, y, o = {}) {
   ctx.restore();
 }
 
-function measureText(ctx, str, size, weight = 700, spacing = 0) {
+function measureText(ctx, str, size, weight = 700, spacing = 0, family = FONT_UI) {
   ctx.save();
-  ctx.font = uiFont(size, weight);
+  ctx.font = uiFont(size, weight, family);
   if (spacing && 'letterSpacing' in ctx) ctx.letterSpacing = spacing + 'px';
   const w = ctx.measureText(str).width;
   ctx.restore();
