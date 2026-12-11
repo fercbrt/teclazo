@@ -29,8 +29,9 @@ const ads = Boolean(client && slots.left && slots.right);
 fs.rmSync(DIST, { recursive: true, force: true });
 for (const f of FILES) fs.cpSync(path.join(ROOT, f), path.join(DIST, f), { recursive: true });
 
-const aside = (side, label) => `<aside class="ad" aria-label="${label}">
-    <ins class="adsbygoogle" style="display:inline-block;width:160px;height:600px" data-ad-client="${client}" data-ad-slot="${slots[side]}"></ins>
+// Sin data-ad-format: el tamaño del bloque lo fija el CSS (.ad ins.adsbygoogle)
+const aside = (side, label) => `<aside class="ad ad-${side}" aria-label="${label}">
+    <ins class="adsbygoogle" data-ad-client="${client}" data-ad-slot="${slots[side]}"></ins>
   </aside>`;
 
 const accountMeta = `<meta name="google-adsense-account" content="${client}">`;

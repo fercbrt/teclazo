@@ -6,16 +6,12 @@ body {
   background: #05070f;
 }
 
-/* El canvas ocupa todo el sitio que dejan libre los anuncios laterales (si los hay) */
-body {
-  display: flex;
-  align-items: center;
-}
-
+/* El canvas ocupa toda la ventana: el fondo del juego sigue por detrás de los anuncios */
 canvas {
+  position: fixed;
+  inset: 0;
   display: block;
-  flex: 1 1 0;
-  min-width: 0;
+  width: 100vw;
   height: 100vh;
   height: 100dvh;
 }
@@ -24,16 +20,62 @@ canvas.playing {
   cursor: none;
 }
 
-/* Anuncios laterales: sólo con build con AdSense (clase "ads" en el body) y en pantallas
-   grandes. Si cambias el media query, cámbialo también en js/ads.js. */
+/* Anuncios: dos paneles de cristal que flotan sobre el fondo, al 80 % del alto. Sólo con build con
+   AdSense (clase "ads" en el body) y en pantallas grandes. El juego mide el panel izquierdo
+   (Game.resize) para dejar libre esa franja. Si cambias el media query, cámbialo también en
+   js/ads.js. */
 .ad {
   display: none;
-  flex: 0 0 160px;
-  height: 600px;
-  margin: 0 16px;
+  position: fixed;
+  z-index: 1;
+  top: 10vh;
+  height: 80vh;
+  width: 192px;
+  box-sizing: border-box;
+  padding: 30px 16px 16px;
+  border: 1px solid rgba(120, 170, 255, 0.2);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(24, 32, 70, 0.55), rgba(10, 14, 34, 0.6));
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.55),
+    0 0 30px rgba(90, 150, 255, 0.1),
+    inset 0 1px 0 rgba(180, 210, 255, 0.12);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
-@media (min-width: 1280px) and (min-height: 680px) {
+.ad-left {
+  left: 24px;
+}
+
+.ad-right {
+  right: 24px;
+}
+
+.ad::before {
+  content: 'PUBLICIDAD';
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 10px 'Share Tech Mono', monospace;
+  letter-spacing: 3px;
+  color: rgba(190, 200, 255, 0.4);
+}
+
+html[lang='en'] .ad::before {
+  content: 'ADVERTISEMENT';
+}
+
+/* Tamaño exacto del bloque adaptable: lo que deja el panel (AdSense lo lee al pedir el anuncio) */
+.ad ins.adsbygoogle {
+  display: block;
+  width: 160px;
+  height: 100%;
+}
+
+@media (min-width: 1280px) and (min-height: 640px) {
   body.ads .ad {
     display: block;
   }

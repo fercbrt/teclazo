@@ -6,7 +6,7 @@
 // Los bloques sólo se piden cuando se ven (mismo media query que .ad en css/style.css): pedir un
 // anuncio para un hueco oculto da error. Si la ventana se agranda después, se piden entonces.
 (() => {
-  const wide = matchMedia('(min-width: 1280px) and (min-height: 680px)');
+  const wide = matchMedia('(min-width: 1280px) and (min-height: 640px)');
   let loaded = false;
 
   function load() {

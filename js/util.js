@@ -6,7 +6,9 @@ const FONT_UI = '"Orbitron", "Segoe UI", system-ui, sans-serif';
 const FONT_WORD = '"Share Tech Mono", ui-monospace, "DejaVu Sans Mono", Consolas, monospace';
 
 // Tamaño lógico del lienzo (en píxeles CSS). Lo actualiza Game.resize().
-const view = { w: 800, h: 600, dpr: 1 };
+// inset: lo que tapan por cada lado los paneles de anuncios flotantes (0 si no hay);
+// cw: el ancho útil que queda entre ellos, donde va todo menos el fondo.
+const view = { w: 800, h: 600, dpr: 1, inset: 0, cw: 800 };
 
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];

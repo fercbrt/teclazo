@@ -59,7 +59,7 @@ privacy.html        Privacy and cookie policy (Spanish and English)
 favicon.svg         Site icon
 ads.config.json     AdSense publisher and ad unit IDs (empty: no ads)
 wrangler.jsonc      Cloudflare Workers config (static assets, custom domain)
-css/style.css       Page layout: canvas plus optional side ads
+css/style.css       Page layout: full-window canvas plus optional floating ad panels
 js/
   util.js           Math helpers, text normalization, localStorage wrapper
   keyboard.js       QWERTY layout and finger/hand map used by the one-handed modes
@@ -111,7 +111,7 @@ npm run deploy    # check, build and deploy by hand
 
 ### Ads
 
-The site shows Google AdSense ads in two 160×600 columns beside the game, only on screens at least 1280×680 px. Nothing ever covers the play area. Ads are added at build time from `ads.config.json`:
+The site shows Google AdSense ads in two floating glass panels, one on each side, 80 % of the window height, with the game's starfield continuing behind them. They only appear on screens at least 1280×640 px, and the game keeps its HUD and play area between them, so nothing ever covers the game. Ads are added at build time from `ads.config.json`:
 
 ```json
 {

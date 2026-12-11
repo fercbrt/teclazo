@@ -188,9 +188,13 @@ class Game {
 
   resize() {
     view.dpr = Math.min(window.devicePixelRatio || 1, 2);
-    // El tamaño lo decide el CSS: todo el alto y el ancho que dejen libre los anuncios laterales
-    view.w = this.canvas.clientWidth;
-    view.h = this.canvas.clientHeight;
+    view.w = window.innerWidth;
+    view.h = window.innerHeight;
+    // Los paneles de anuncios flotan sobre el fondo: el juego se queda entre ellos
+    const panel = document.querySelector('.ad');
+    const edge = panel && panel.getClientRects().length ? panel.getBoundingClientRect().right : 0;
+    view.inset = edge ? Math.round(edge + 8) : 0;
+    view.cw = view.w - 2 * view.inset;
     this.canvas.width = Math.round(view.w * view.dpr);
     this.canvas.height = Math.round(view.h * view.dpr);
     this.player.x = view.w / 2;
@@ -200,7 +204,7 @@ class Game {
 
   // Franja central donde aparecen los enemigos (en pantallas muy anchas no se usa todo el ancho)
   playArea() {
-    const w = Math.min(view.w, Math.max(640, view.h * 1.15));
+    const w = Math.min(view.cw, Math.max(640, view.h * 1.15));
     return { left: (view.w - w) / 2, width: w };
   }
 
@@ -752,24 +756,24 @@ class Game {
     const w = view.w;
     const h = view.h;
 
-    drawText(ctx, T.score, 22, 28, { size: 11, color: HUD_DIM, spacing: 3 });
+    drawText(ctx, T.score, view.inset + 22, 28, { size: 11, color: HUD_DIM, spacing: 3 });
     const scoreStr = String(this.score).padStart(6, '0');
-    drawText(ctx, scoreStr, 22, 58, { size: 26, spacing: 2 });
+    drawText(ctx, scoreStr, view.inset + 22, 58, { size: 26, spacing: 2 });
     if (this.multiplier > 1) {
       const sw = measureText(ctx, scoreStr, 26, 700, 2);
-      drawText(ctx, 'x' + this.multiplier, 22 + sw + 10, 58, { size: 18, color: ORANGE, glow: 10, glowColor: 'rgba(255,150,50,0.8)' });
+      drawText(ctx, 'x' + this.multiplier, view.inset + 22 + sw + 10, 58, { size: 18, color: ORANGE, glow: 10, glowColor: 'rgba(255,150,50,0.8)' });
     }
 
-    drawText(ctx, T.wave, w - 22, 28, { size: 11, color: HUD_DIM, spacing: 3, align: 'right' });
-    drawText(ctx, String(this.wave), w - 22, 58, { size: 26, align: 'right' });
+    drawText(ctx, T.wave, w - view.inset - 22, 28, { size: 11, color: HUD_DIM, spacing: 3, align: 'right' });
+    drawText(ctx, String(this.wave), w - view.inset - 22, 58, { size: 26, align: 'right' });
 
-    if (this.settings.mode !== 'normal' && w > 560) {
+    if (this.settings.mode !== 'normal' && view.cw > 560) {
       drawText(ctx, T.modes[this.settings.mode], w / 2, 28, { size: 11, color: HUD_DIM, spacing: 3, align: 'center' });
     }
 
-    drawText(ctx, `EMP  ·  ${this.empKey}`, 22, h - 50, { size: 11, color: HUD_DIM, spacing: 2 });
+    drawText(ctx, `EMP  ·  ${this.empKey}`, view.inset + 22, h - 50, { size: 11, color: HUD_DIM, spacing: 2 });
     for (let i = 0; i < MAX_EMPS; i++) {
-      const x = 32 + i * 26;
+      const x = view.inset + 32 + i * 26;
       const y = h - 28;
       polygon(ctx, [[x, y - 9], [x + 9, y], [x, y + 9], [x - 9, y]]);
       if (i < this.emps) {
@@ -785,8 +789,8 @@ class Game {
       }
     }
 
-    drawText(ctx, T.accuracy, w - 22, h - 50, { size: 11, color: HUD_DIM, spacing: 2, align: 'right' });
-    drawText(ctx, Math.round(this.accuracy * 100) + '%', w - 22, h - 20, { size: 22, align: 'right' });
+    drawText(ctx, T.accuracy, w - view.inset - 22, h - 50, { size: 11, color: HUD_DIM, spacing: 2, align: 'right' });
+    drawText(ctx, Math.round(this.accuracy * 100) + '%', w - view.inset - 22, h - 20, { size: 22, align: 'right' });
   }
 
   drawBanner(ctx) {
@@ -796,7 +800,7 @@ class Game {
     const cx = view.w / 2;
     const y = view.h * 0.4;
     drawText(ctx, b.title, cx, y, {
-      size: clamp(view.w * 0.05, 24, 46), weight: 900, spacing: 6, align: 'center', alpha: a,
+      size: clamp(view.cw * 0.05, 24, 46), weight: 900, spacing: 6, align: 'center', alpha: a,
       glow: 24, glowColor: 'rgba(255,150,50,0.9)',
     });
     if (b.sub) {
@@ -812,7 +816,7 @@ class Game {
     const fs = n => Math.max(11, Math.round(n * k));
     let y = 40 * k;
 
-    const size = Math.min(clamp(view.w * 0.11, 46, 104), 100 * k);
+    const size = Math.min(clamp(view.cw * 0.11, 46, 104), 100 * k);
     y += size * 0.6;
     ctx.save();
     ctx.font = uiFont(size, 900);
@@ -841,7 +845,7 @@ class Game {
       drawText(ctx, label, cx, y, { size: fs(11), spacing: 4, align: 'center', color: sel ? ORANGE : HUD_DIM });
       let vs = fs(19);
       const vw = measureText(ctx, value, vs, 700, 3);
-      if (vw > view.w - 100) vs = Math.floor((vs * (view.w - 100)) / vw);
+      if (vw > view.cw - 100) vs = Math.floor((vs * (view.cw - 100)) / vw);
       const half = measureText(ctx, value, vs, 700, 3) / 2;
       const vy = y + 28 * k;
       drawText(ctx, value, cx, vy, { size: vs, spacing: 3, align: 'center', color: sel ? '#fff' : 'rgba(230,235,255,0.55)' });
@@ -880,7 +884,7 @@ class Game {
   drawKeyboard(ctx, cx, top, k) {
     const mode = this.settings.mode;
     const gap = Math.max(3, 4 * k);
-    const key = Math.min(30 * k, (view.w - 40) / 10.25 - gap);
+    const key = Math.min(30 * k, (view.cw - 40) / 10.25 - gap);
     const unit = key + gap;
     const left = cx - (10.25 * unit - gap) / 2;
 
@@ -959,7 +963,7 @@ class Game {
     this.drawOverlay(ctx, Math.min(0.86, this.stateTime * 1.5));
 
     drawText(ctx, T.gameOver, cx, y, {
-      size: clamp(view.w * 0.055, 26, 52), weight: 900, spacing: 6, align: 'center', color: '#ff6a5a',
+      size: clamp(view.cw * 0.055, 26, 52), weight: 900, spacing: 6, align: 'center', color: '#ff6a5a',
       glow: 26, glowColor: 'rgba(255,60,60,0.8)',
     });
     if (this.settings.mode !== 'normal') {
@@ -978,7 +982,7 @@ class Game {
     // En fila; en pantallas estrechas, en columna
     const colW = 150;
     const top = y + 60;
-    const narrow = view.w < rows.length * colW + 40;
+    const narrow = view.cw < rows.length * colW + 40;
     rows.forEach(([label, value], i) => {
       const rx = narrow ? cx : cx + (i - (rows.length - 1) / 2) * colW;
       const ry = narrow ? top + i * 52 : top;
