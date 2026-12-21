@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cómo jugar a Teclazo · Controles, enemigos y puntuación</title>
+  <meta name="description" content="Guía de Teclazo, el juego de mecanografía: cómo se dispara escribiendo, qué hace cada enemigo, el EMP, la puntuación, los modos a una mano y consejos para llegar más lejos.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="canonical" href="https://teclazo.fercbrt.es/como-jugar">
+  <link rel="alternate" hreflang="es" href="https://teclazo.fercbrt.es/como-jugar">
+  <link rel="alternate" hreflang="en" href="https://teclazo.fercbrt.es/how-to-play">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://teclazo.fercbrt.es/como-jugar">
+  <meta property="og:title" content="Cómo jugar a Teclazo · Controles, enemigos y puntuación">
+  <meta property="og:description" content="Guía de Teclazo, el juego de mecanografía: cómo se dispara escribiendo, qué hace cada enemigo, el EMP, la puntuación, los modos a una mano y consejos para llegar más lejos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/page.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">TECLAZO</a>
+    <nav aria-label="Secciones">
+      <a class="play" href="./">▶ Jugar</a>
+      <a href="como-jugar" aria-current="page">Cómo jugar</a>
+      <a href="guia-mecanografia">Guía de mecanografía</a>
+      <a href="how-to-play" hreflang="en" lang="en">English</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Cómo jugar a Teclazo</h1>
+    <p class="lead">Teclazo es un juego arcade de mecanografía: oleadas de naves enemigas bajan hacia la tuya, cada una con una palabra encima, y la única forma de derribarlas es escribir esa palabra antes de que te alcancen. Se juega en el navegador, gratis, sin registrarse ni instalar nada.</p>
+    <a class="cta" href="./">Jugar ahora</a>
+
+    <h2>Lo básico: escribe para disparar</h2>
+    <p>No hay que apuntar con el ratón. En cuanto pulsas una letra, tu nave fija como objetivo al enemigo <strong>más cercano cuya palabra empiece por esa letra</strong> y le dispara. Cada letra correcta que escribes es un disparo más; cuando completas la palabra, la nave queda sentenciada y explota en cuanto le llegan los disparos.</p>
+    <p>Mientras no termines la palabra, el objetivo no cambia: aunque aparezca otra nave más peligrosa, primero tienes que acabar con la que has empezado. Por eso elegir bien la primera letra es la decisión más importante de cada momento.</p>
+    <p>Las tildes, la diéresis y la eñe no hacen falta. Para «canción» basta con escribir <code>cancion</code>, y la <kbd>n</kbd> sirve para la <code>ñ</code>. Los espacios, los números y los signos no cuentan.</p>
+    <p>Tienes una sola vida: si cualquier enemigo toca tu nave, se acaba la partida.</p>
+
+    <h2>Los enemigos</h2>
+    <div class="card">
+      <h3>Minas</h3>
+      <p>El enemigo básico. Bajan hacia ti balanceándose un poco y llevan palabras cortas al principio, que se van alargando con las oleadas. Son la mayor parte de cada oleada.</p>
+    </div>
+    <div class="card">
+      <h3>Destructores</h3>
+      <p>Aparecen a partir de la segunda oleada. Son más grandes y lentos, con palabras de entre 6 y 15 letras, y mientras bajan <strong>lanzan misiles</strong> por los costados. Cuanto más avanzas, más misiles lanzan y más a menudo.</p>
+    </div>
+    <div class="card">
+      <h3>Misiles</h3>
+      <p>Salen de los destructores, giran hasta encararte y van mucho más rápido que el resto. A cambio, su palabra es muy corta (3 a 5 letras). Suelen ser la amenaza más urgente de la pantalla.</p>
+    </div>
+    <div class="card">
+      <h3>Opresores</h3>
+      <p>Los jefes. Llegan cada cuatro oleadas, avanzan muy despacio y llevan palabras larguísimas, de 11 a 18 letras. Mientras los escribes te disparan <strong>plasma</strong>.</p>
+    </div>
+    <div class="card">
+      <h3>Plasma</h3>
+      <p>Los proyectiles de los opresores. Cada uno lleva <strong>una sola letra</strong>: se destruyen de una pulsación, pero llegan en ráfagas y te obligan a interrumpir el ritmo.</p>
+    </div>
+
+    <h2>El EMP: tu bomba de emergencia</h2>
+    <p>Con <kbd>Enter</kbd> lanzas un pulso electromagnético: una onda que sale de tu nave y destruye todo lo que alcanza. Los enemigos destruidos así no dan puntos, así que es un recurso para salvar la partida, no para sumar. En el modo de mano izquierda el EMP también se lanza con <kbd>Tab</kbd>, que queda al alcance de esa mano.</p>
+    <p>Empiezas con un EMP, ganas otro cada vez que superas una oleada y puedes acumular hasta tres.</p>
+
+    <h2>Puntuación</h2>
+    <ul>
+      <li><strong>Por cada nave derribada:</strong> 10 puntos por letra de su palabra, multiplicados por tu multiplicador actual.</li>
+      <li><strong>Racha y multiplicador:</strong> cada 20 pulsaciones correctas seguidas el multiplicador sube un punto, hasta ×5. Un solo fallo lo devuelve a ×1.</li>
+      <li><strong>Bonus de oleada:</strong> al superar una oleada sumas tu porcentaje de precisión en esa oleada multiplicado por su número. Un 100 % en la oleada 10 da 1.000 puntos.</li>
+    </ul>
+    <p>Al terminar la partida verás tus puntos, la oleada a la que llegaste, la precisión, las <strong>pulsaciones por minuto expresadas en palabras (PPM)</strong> y los derribos. Las PPM se calculan como es habitual en mecanografía: cada cinco pulsaciones correctas cuentan como una palabra. Tu récord se guarda en tu navegador, uno por cada modo de juego.</p>
+
+    <h2>Modos de juego</h2>
+    <p>En la pantalla de título eliges el idioma de las palabras y el modo:</p>
+    <ul>
+      <li><strong>Normal:</strong> todas las palabras del diccionario, con las dos manos.</li>
+      <li><strong>Una mano · izquierda</strong> y <strong>una mano · derecha:</strong> solo salen palabras que se escriben enteras con esa mano en un teclado QWERTY, y la pantalla de título muestra qué dedo pulsa cada tecla. Los enemigos van un 20 % más despacio y salen más espaciados, porque con una mano se escribe más lento.</li>
+    </ul>
+    <p>Los modos a una mano sirven para entrenar específicamente cada mano, para seguir practicando con una mano lesionada o simplemente como reto distinto. En la <a href="guia-mecanografia">guía de mecanografía</a> tienes más ideas para practicar con una mano.</p>
+
+    <h2>Idiomas y palabras</h2>
+    <p>Teclazo tiene diccionarios completos en dos idiomas: unas 103.000 palabras en español y 61.000 en inglés. Incluyen sustantivos, adjetivos, verbos en infinitivo (o en su forma base en inglés) y palabras de enlace como preposiciones y conjunciones; se dejan fuera las formas conjugadas, los nombres propios y las abreviaturas. Las palabras se eligen según su longitud, que crece con las oleadas, y el juego evita que dos enemigos en pantalla empiecen por la misma letra para que siempre sepas a quién apuntas.</p>
+
+    <h2>Consejos para llegar más lejos</h2>
+    <ol>
+      <li><strong>La precisión manda.</strong> Un fallo te cuesta la racha entera. Escribir un poco más despacio sin errores suele dar más puntos que correr.</li>
+      <li><strong>Atiende primero a lo que está más cerca</strong>, y sobre todo a los misiles: son rápidos y su palabra es corta.</li>
+      <li><strong>Piensa la primera letra.</strong> Antes de empezar una palabra larga, comprueba que no hay nada a punto de llegarte: no podrás cambiar de objetivo hasta acabarla.</li>
+      <li><strong>Guarda un EMP para los opresores</strong>, que combinan una palabra muy larga con ráfagas de plasma.</li>
+      <li><strong>No mires el teclado.</strong> Si todavía lo necesitas, la <a href="guia-mecanografia">guía de mecanografía</a> explica cómo dejar de hacerlo.</li>
+    </ol>
+
+    <h2>Controles</h2>
+    <table>
+      <thead><tr><th>Tecla</th><th>Qué hace</th></tr></thead>
+      <tbody>
+        <tr><td>Letras</td><td>Fijar un objetivo y disparar</td></tr>
+        <tr><td><kbd>Enter</kbd> (o <kbd>Tab</kbd>)</td><td>Lanzar un EMP durante la partida; empezar desde la pantalla de título</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Pausa</td></tr>
+        <tr><td><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></td><td>Elegir idioma y modo en la pantalla de título</td></tr>
+        <tr><td><kbd>S</kbd> / <kbd>M</kbd></td><td>Activar o quitar los efectos de sonido y la música</td></tr>
+      </tbody>
+    </table>
+    <p>Los menús también funcionan con el ratón. Hace falta un teclado físico: en móviles y tablets sin teclado no se puede jugar.</p>
+
+    <h2>Sobre Teclazo</h2>
+    <p>Teclazo es un proyecto personal, inspirado en el clásico ZType, escrito en JavaScript sin librerías. Toda la música y los efectos se sintetizan en el propio navegador. El código es abierto y puedes consultarlo, o proponer mejoras, en <a href="https://github.com/fercbrt/teclazo">GitHub</a>. La web se mantiene con publicidad, que nunca aparece encima de la zona de juego.</p>
+    <a class="cta" href="./">Jugar ahora</a>
+  </main>
+
+  <footer class="bottom">
+    <p>Teclazo es un juego gratuito y de código abierto (licencia MIT) creado por <a href="https://fercbrt.es/es/">Fernando Calvino Balonero</a>. El código está en <a href="https://github.com/fercbrt/teclazo">GitHub</a>. · <a href="privacy">Privacidad</a></p>
+  </footer>
+</body>
+</html>

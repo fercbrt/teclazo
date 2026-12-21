@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://teclazo.fercbrt.es/</loc>
+  </url>
+  <url>
+    <loc>https://teclazo.fercbrt.es/como-jugar</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teclazo.fercbrt.es/como-jugar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teclazo.fercbrt.es/how-to-play"/>
+  </url>
+  <url>
+    <loc>https://teclazo.fercbrt.es/how-to-play</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teclazo.fercbrt.es/como-jugar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teclazo.fercbrt.es/how-to-play"/>
+  </url>
+  <url>
+    <loc>https://teclazo.fercbrt.es/guia-mecanografia</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teclazo.fercbrt.es/guia-mecanografia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teclazo.fercbrt.es/touch-typing-guide"/>
+  </url>
+  <url>
+    <loc>https://teclazo.fercbrt.es/touch-typing-guide</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://teclazo.fercbrt.es/guia-mecanografia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://teclazo.fercbrt.es/touch-typing-guide"/>
+  </url>
+  <url>
+    <loc>https://teclazo.fercbrt.es/privacy</loc>
+  </url>
+</urlset>

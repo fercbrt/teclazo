@@ -43,4 +43,19 @@ for (const lang of ['es', 'en']) {
   else console.log(`✓ diccionario ${lang}: ${total} palabras (${left} con la izquierda, ${right} con la derecha)`);
 }
 
+// Enlaces internos de las páginas: cada uno debe llevar a un .html que exista (los enlaces van sin
+// extensión, como los sirve Cloudflare) y cada página debe estar en sitemap.xml
+const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html'));
+const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+for (const page of pages) {
+  const src = fs.readFileSync(path.join(ROOT, page), 'utf8');
+  for (const [, href] of src.matchAll(/href="([^"#:]*)(?:#[^"]*)?"/g)) {
+    if (!href || href === './' || /\.(css|svg|xml|txt)$/.test(href) || href.startsWith('//')) continue;
+    if (!pages.includes(`${href}.html`)) fail(`${page}: enlace roto a "${href}"`);
+  }
+  const url = page === 'index.html' ? '' : page.replace(/\.html$/, '');
+  if (!sitemap.includes(`<loc>https://teclazo.fercbrt.es/${url}</loc>`)) fail(`${page} no está en sitemap.xml`);
+}
+if (!process.exitCode) console.log(`✓ ${pages.length} páginas con enlaces internos válidos y en sitemap.xml`);
+
 if (!process.exitCode) console.log(`✓ ${scripts.length} scripts de index.html y js/ sin errores de sintaxis`);

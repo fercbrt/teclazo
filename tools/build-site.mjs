@@ -1,4 +1,4 @@
-// Prepara en dist/ la web que se publica: index.html, privacy.html, favicon, css/ y js/.
+// Prepara en dist/ la web que se publica: las páginas .html, sitemap, robots, favicon, css/ y js/.
 // Uso: node tools/build-site.mjs   (o npm run build)
 //
 // Los anuncios salen de ads.config.json. Con el editor ("client": "ca-pub-…") y los dos bloques
@@ -13,7 +13,14 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
-const FILES = ['index.html', 'privacy.html', 'favicon.svg', 'css', 'js'];
+const FILES = [
+  ...fs.readdirSync(ROOT).filter(f => f.endsWith('.html')),
+  'sitemap.xml',
+  'robots.txt',
+  'favicon.svg',
+  'css',
+  'js',
+];
 
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'ads.config.json'), 'utf8'));
 const { client = '', slots = {} } = config;

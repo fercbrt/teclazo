@@ -81,20 +81,25 @@ html[lang='en'] .ad::before {
   }
 }
 
-/* Enlace a la política de privacidad: discreto y oculto mientras se juega */
+/* Pie con enlaces a las páginas de texto: discreto y oculto mientras se juega */
 .legal {
   position: fixed;
   right: 14px;
   bottom: 10px;
+  display: flex;
+  gap: 18px;
   font: 12px 'Share Tech Mono', monospace;
   letter-spacing: 1px;
-  color: rgba(210, 220, 255, 0.35);
+}
+
+.legal a {
+  color: rgba(210, 220, 255, 0.45);
   text-decoration: none;
 }
 
-.legal:hover,
-.legal:focus-visible {
-  color: rgba(210, 220, 255, 0.8);
+.legal a:hover,
+.legal a:focus-visible {
+  color: rgba(210, 220, 255, 0.9);
 }
 
 canvas.playing ~ .legal,

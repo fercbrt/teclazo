@@ -38,7 +38,7 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-Opening `index.html` directly from the file system also works in most browsers.
+Opening `index.html` directly from the file system also works in most browsers. The text pages link to each other without the `.html` extension, as Cloudflare serves them, so browse them with `npm run dev` instead.
 
 ### Controls
 
@@ -57,10 +57,14 @@ The menus also work with the mouse: click the arrows or the value to change the 
 
 ```
 index.html          Entry point: a single canvas and the scripts
+como-jugar.html     How to play (Spanish); how-to-play.html is the English version
+guia-mecanografia.html  Touch typing guide (Spanish); touch-typing-guide.html in English
 privacy.html        Privacy and cookie policy (Spanish and English)
+sitemap.xml         Sitemap with the Spanish/English alternates; robots.txt points to it
 favicon.svg         Site icon
 ads.config.json     AdSense publisher and ad unit IDs (empty: no ads)
 wrangler.jsonc      Cloudflare Workers config (static assets, custom domain)
+css/page.css        Styles of the text pages (guides and privacy)
 css/style.css       Page layout: full-window canvas plus optional floating ad panels
 js/
   gate.js           "Keyboard required" notice on phones and tablets
@@ -76,7 +80,8 @@ js/
   ads.js            Loads the side ads (only included in builds with ads)
 tools/
   build-site.mjs    Builds dist/, the published site, adding the ads if configured
-  check.mjs         Syntax check of every script and sanity check of the dictionaries
+  check.mjs         Syntax check of every script, sanity check of the dictionaries,
+                    internal links and sitemap coverage of every page
   build-dict.mjs    Regenerates the dictionaries
   dict-common.mjs   Shared helpers for the dictionary builders
   dict-es.mjs       Spanish rules and sources
